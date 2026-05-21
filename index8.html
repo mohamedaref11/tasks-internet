@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Digital Clock</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #4493f8;
+        }
+
+        .container {
+            text-align: center;
+            color: white;
+        }
+
+        .clock {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .unit {
+            background: white;
+            color: #333;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .separator {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .badge {
+            background: white;
+            color: black;
+            display: inline-block;
+            padding: 12px 45px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 400px) {
+            .unit {
+                width: 70px;
+                height: 70px;
+                font-size: 1.8rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="clock">
+            <div class="unit" id="hours">00</div>
+            <span class="separator">:</span>
+            <div class="unit" id="minutes">00</div>
+            <span class="separator">:</span>
+            <div class="unit" id="seconds">00</div>
+        </div>
+
+        <h2>Responsive Digital Clock</h2>
+        <div class="badge">HTML, CSS & Javascript</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            
+            let h = now.getHours();
+            let m = now.getMinutes();
+            let s = now.getSeconds();
+
+            h = h < 10 ? "0" + h : h;
+            m = m < 10 ? "0" + m : m;
+            s = s < 10 ? "0" + s : s;
+
+            document.getElementById("hours").innerText = h;
+            document.getElementById("minutes").innerText = m;
+            document.getElementById("seconds").innerText = s;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+
+</body>
+</html>
+
+
